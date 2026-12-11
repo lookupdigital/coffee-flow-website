@@ -34,6 +34,7 @@ export async function Footer({
           ["/beans", t.ourCoffee],
           ["/machines", t.machines],
           ["/#about", t.about],
+          ["/accessibility", t.accessibility],
         ]
       : [
           [servicePhone.whatsapp, t.footerContact],

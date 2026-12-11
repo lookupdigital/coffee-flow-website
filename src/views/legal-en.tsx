@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/ui";
 
 // English translations of the Hebrew legal pages (src/app/(site)/privacy and /accessibility).
@@ -16,29 +17,57 @@ function BindingNote({ href }: { href: string }) {
   );
 }
 
+const enMenuOptions = [
+  "Keyboard navigation – the site can be operated with the keyboard.",
+  "Screen reader adjustment – for assistive technologies such as NVDA and JAWS.",
+  "Stop flashing – stops moving elements and blocks flashing.",
+  "Optical character recognition.",
+  "Five font sizes.",
+  "Voice commands.",
+  "Contrast adjustment – colour contrast on a dark background.",
+  "Contrast adjustment – colour contrast on a light background.",
+  "Changing the site's colours – background, headings and content.",
+  "Colour-blindness adjustment.",
+  "A readable font.",
+  "A larger cursor in black or white.",
+  "Zoom to about 200%.",
+  "Highlighted links.",
+  "Highlighted headings.",
+  "Alternative text for images.",
+  "A magnifier that shows the text under the cursor in a tooltip.",
+  "A clear, readable view of the page content in a new window.",
+  "An on-screen keyboard for typing with the mouse.",
+];
+
 const enAdjustments = [
   'A "Skip to main content" link at the start of every page.',
   "Semantic structure: headings in hierarchical order and marked page regions (header, navigation, main content, footer).",
   "Full keyboard operation with a clearly visible focus indicator.",
   "Text alternatives for meaningful images; decorative images are hidden from assistive technologies.",
-  "Text-to-background colour contrast at the level the standard requires.",
   "Forms with a label for every field, marked required fields and error messages announced to screen readers.",
   'A control to stop the moving logo strips, and no motion at all for visitors who chose "reduce motion" on their device.',
-  "Responsive layout for every screen size and zoom up to 200% without loss of content.",
   "The page language (Hebrew / English) is declared for screen readers.",
   "A text version of the digital catalogue.",
 ];
 
-const enToolbar = [
-  "Increase and decrease the font size",
-  "High contrast (dark, light, inverted), dark mode and greyscale",
-  "Text spacing and a dyslexia-friendly font",
-  "Highlighted links and focus",
-  "Stop animations and mute sounds",
-  "Large cursor, reading guide and line focus",
-  "A map of the page headings",
-  "Text-to-speech",
+const enThirdParty: [string, string][] = [
+  ["Facebook accessibility", "https://www.facebook.com/help/273947702950567"],
+  ["YouTube accessibility", "https://support.google.com/youtube/answer/189278"],
+  ["Instagram accessibility", "https://help.instagram.com/1178723545597542"],
+  ["X (Twitter) accessibility", "https://help.twitter.com/en/using-twitter/picture-descriptions"],
+  ["LinkedIn accessibility", "https://www.linkedin.com/accessibility"],
 ];
+
+const NAGICH_TERMS = "https://www.nagich.co.il/html5/?_id=11827&did=5276&G=11827";
+const NAGICH_PRIVACY = "https://www.nagich.co.il/html5/sbs.py?_id=11878&did=5276&G=";
+
+function ExternalEn({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
 
 export function AccessibilityEn() {
   return (
@@ -49,60 +78,81 @@ export function AccessibilityEn() {
 
         <h2>Introduction</h2>
         <p>
-          Coffee Flow is committed to giving equal service to all customers and visitors, including people with
-          disabilities. We work to make this website accessible, convenient and easy for everyone to use.
-        </p>
-
-        <h2>Accessibility level</h2>
-        <p>
-          The site has been adapted in accordance with the Equal Rights for Persons with Disabilities Regulations
-          (Service Accessibility Adjustments), 2013, and Israeli Standard IS 5568 for web content accessibility at
-          level AA (based on WCAG 2.0). We also work to meet WCAG 2.1 level AA, in line with the European standard
-          EN 301 549.
+          The internet is today the largest repository of freely available information for all users, and for users
+          with disabilities in particular. We therefore attach great importance to giving people with disabilities
+          equal access to the information on this site and a better browsing experience.
         </p>
         <p>
-          The site was tested on 25 October 2026 with automated tools and manual checks, on desktop and mobile, and
-          the issues found were fixed. It supports current browsers (Chrome, Safari, Edge, Firefox) and common screen
-          readers such as NVDA and VoiceOver.
+          We aim to make our digital services accessible to people with disabilities, and have invested
+          considerable resources to make the site as easy as possible for them to use, in the belief that everyone
+          is entitled to live with equality, dignity, comfort and independence.
+        </p>
+        <p>
+          This site was made accessible by the{" "}
+          <ExternalEn href="https://www.nagich.co.il/">web accessibility</ExternalEn> company &quot;Nagich
+          BeClick&quot; (נגיש בקליק).
+        </p>
+        <p>
+          The website complies, as far as possible, with the Equal Rights for Persons with Disabilities Regulations
+          (Service Accessibility Adjustments), 2013. The accessibility adjustments follow the recommendations of
+          Israeli Standard IS 5568 for web content accessibility at level AA and the international WCAG 2.0
+          guidelines.
+        </p>
+        <p>
+          The site provides a semantic structure for assistive technologies and supports standard keyboard
+          operation. For the best experience with a screen reader, we recommend the latest version of NVDA.
+          Responsibility for using the site, including its content, lies with the site owner and/or anyone on its
+          behalf, subject to the software&apos;s <ExternalEn href={NAGICH_TERMS}>terms of use</ExternalEn> and
+          the company&apos;s <Link href="/en/privacy">privacy policy</Link>.
         </p>
 
-        <h2>Accessibility adjustments on the site</h2>
+        <h2>How does the accessibility on this site work?</h2>
+        <p>
+          The site runs Nagich BeClick&apos;s accessibility software, operated from a dedicated accessibility
+          server. The software helps the site follow the Web Content Accessibility Guidelines (WCAG) 2.1 at level
+          AA. It is subject to the manufacturer&apos;s <ExternalEn href={NAGICH_TERMS}>terms of use</ExternalEn>{" "}
+          and <ExternalEn href={NAGICH_PRIVACY}>privacy policy</ExternalEn>, and to the site owner&apos;s{" "}
+          <Link href="/en/privacy">privacy policy</Link>.
+        </p>
+        <p>
+          The site has an accessibility menu. Clicking the accessibility button opens the menu with the
+          accessibility options. After choosing an option, please wait for the page to update.
+        </p>
+        <p>The software works in the popular browsers: Chrome, Firefox, Explorer 10+, Safari, Opera.</p>
+
+        <h2>Accessibility options in the menu</h2>
+        <ul>
+          {enMenuOptions.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+
+        <h2>Further adjustments made on the site</h2>
         <ul>
           {enAdjustments.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
 
-        <h2>Accessibility toolbar</h2>
+        <h2>Third-party components and sites</h2>
         <p>
-          An accessibility button in the corner of the screen opens a toolbar that lets every visitor adapt the
-          display to their needs. The toolbar is an additional aid and does not replace the accessibility work done
-          on the site itself. Its options:
+          Where the site uses third-party components or websites that are not under our control, such as Facebook,
+          Instagram, YouTube, Twitter, external chats and others, people with disabilities may face difficulties
+          that we cannot fix.
         </p>
+        <p>Some examples of third-party accessibility policies:</p>
         <ul>
-          {enToolbar.map((item) => (
-            <li key={item}>{item}</li>
+          {enThirdParty.map(([label, href]) => (
+            <li key={href}>
+              <ExternalEn href={href}>{label}</ExternalEn>
+            </li>
           ))}
         </ul>
-        <p>Toolbar settings are stored only in the visitor&apos;s own browser.</p>
 
-        <h2>Known limitations</h2>
-        <ul>
-          <li>
-            The digital catalogue pages are shown as images. Their content is also available as text on the
-            catalogue page. The downloadable PDF is not accessible to screen readers; contact us to receive the
-            information in an accessible format.
-          </li>
-          <li>
-            The site links to third-party services (such as WhatsApp and Google). Their accessibility is the
-            responsibility of their operators.
-          </li>
-        </ul>
-
-        <h2>Accessibility enquiries</h2>
+        <h2>Contacting the accessibility coordinator</h2>
         <p>
-          If you encounter a difficulty on the site or content that is not accessible, please let us know. It helps
-          to mention the page, the difficulty, and the browser or assistive technology you used.
+          If you encounter an accessibility difficulty while browsing the site, the company&apos;s accessibility
+          team is available through several channels. We would be glad to hear your feedback.
         </p>
         <ul>
           <li>
@@ -113,13 +163,30 @@ export function AccessibilityEn() {
           </li>
         </ul>
 
-        <h2>Physical accessibility</h2>
+        <h2>Physical accessibility arrangements</h2>
         <p>
           Coffee Flow&apos;s service is mostly provided at the customer&apos;s premises. For accessibility
           arrangements for meetings, demonstrations or installations, please contact us using the details above.
         </p>
 
-        <p>Last updated: 25 October 2026</p>
+        <h2>Clarification</h2>
+        <p>
+          Despite our efforts to make every page of the site accessible, some pages may not yet be accessible, or a
+          suitable technological solution may not yet have been found.
+        </p>
+        <p>
+          We continue working to improve the site&apos;s accessibility as far as possible, out of a belief in and
+          moral commitment to making the site usable by everyone, including people with disabilities.
+        </p>
+        <ul>
+          <li>
+            The digital catalogue pages are shown as images. The catalogue content is also available as text on the
+            catalogue page. The downloadable PDF is not accessible to screen readers; contact us to receive the
+            information in an accessible format.
+          </li>
+        </ul>
+
+        <p>Last updated: 11/12/2026</p>
         <BindingNote href="/accessibility" />
       </main>
       <Footer locale="en" />
