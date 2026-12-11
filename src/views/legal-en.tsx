@@ -164,9 +164,10 @@ export function AccessibilityEn() {
         </ul>
 
         <h2>Physical accessibility arrangements</h2>
+        <p>Coffee Flow&apos;s offices do not receive members of the public.</p>
         <p>
-          Coffee Flow&apos;s service is mostly provided at the customer&apos;s premises. For accessibility
-          arrangements for meetings, demonstrations or installations, please contact us using the details above.
+          Coffee Flow&apos;s service is provided at the customer&apos;s premises. For accessibility arrangements for
+          meetings, demonstrations or installations, please contact us using the details above.
         </p>
 
         <h2>Clarification</h2>
