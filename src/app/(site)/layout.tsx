@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import AccessibilityWidget from "@/components/AccessibilityWidget";
 import CookieBanner from "@/components/CookieBanner";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { FloatingWhatsApp } from "@/components/interactive";
+import NagichAccessibility from "@/components/NagichAccessibility";
 import { JsonLd, siteSchemas } from "@/lookup/schema";
 import { getSiteSettings } from "@/lookup/settings";
 import { siteConfig } from "@/site.config";
@@ -21,10 +21,10 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <aside aria-label="יצירת קשר מהירה">
         <FloatingWhatsApp />
       </aside>
-      {/* Accessibility toolbar, bottom-left (WhatsApp is bottom-right). */}
-      <AccessibilityWidget />
       {/* Consent Mode default is "denied" (Admin → Site settings): ask before measuring. */}
       {settings.consentDefault === "denied" && <CookieBanner />}
+      {/* Nagich BeClick accessibility component — last, per the vendor's "end of <body>" instruction. */}
+      <NagichAccessibility />
     </>
   );
 }

@@ -35,6 +35,9 @@ export const TRACKING_ORIGINS = {
   font: ["https://fonts.gstatic.com"],
 };
 
+/** Nagich BeClick (EqualWeb) accessibility component — src/components/NagichAccessibility.tsx. */
+export const NAGICH_ORIGINS = ["https://cdn.nagich.co.il", "https://access.nagich.co.il", "https://*.nagich.co.il"];
+
 export const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
 
 type CspOptions = { development: boolean; supabaseOrigin: string };
@@ -57,14 +60,13 @@ export function supabaseOriginFrom(url: string | undefined): string {
 export function buildPublicCsp({ development, supabaseOrigin }: CspOptions): string {
   return serialize({
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", ...(development ? ["'unsafe-eval'"] : []), TURNSTILE_ORIGIN, ...TRACKING_ORIGINS.script],
-    "style-src": ["'self'", "'unsafe-inline'", ...TRACKING_ORIGINS.style],
+    "script-src": ["'self'", "'unsafe-inline'", ...(development ? ["'unsafe-eval'"] : []), TURNSTILE_ORIGIN, ...NAGICH_ORIGINS, ...TRACKING_ORIGINS.script],
+    "style-src": ["'self'", "'unsafe-inline'", ...NAGICH_ORIGINS, ...TRACKING_ORIGINS.style],
     // Tracking pixels are image requests to many hosts; images cannot execute code.
     "img-src": ["'self'", "data:", "blob:", "https:"],
-    // cdn.jsdelivr.net: the OpenDyslexic font loaded by the accessibility toolbar (open-nagish) on demand.
-    "font-src": ["'self'", "data:", "https://cdn.jsdelivr.net", ...TRACKING_ORIGINS.font],
-    "connect-src": ["'self'", supabaseOrigin, TURNSTILE_ORIGIN, ...TRACKING_ORIGINS.connect, ...(development ? ["ws:"] : [])],
-    "frame-src": [TURNSTILE_ORIGIN, ...TRACKING_ORIGINS.frame],
+    "font-src": ["'self'", "data:", ...NAGICH_ORIGINS, ...TRACKING_ORIGINS.font],
+    "connect-src": ["'self'", supabaseOrigin, TURNSTILE_ORIGIN, ...NAGICH_ORIGINS, ...TRACKING_ORIGINS.connect, ...(development ? ["ws:"] : [])],
+    "frame-src": [TURNSTILE_ORIGIN, ...NAGICH_ORIGINS, ...TRACKING_ORIGINS.frame],
     "worker-src": ["'self'", "blob:"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],

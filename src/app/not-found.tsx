@@ -1,4 +1,5 @@
 import { Footer, Header } from "@/components/ui";
+import NagichAccessibility from "@/components/NagichAccessibility";
 import NotFoundView from "@/components/NotFoundView";
 import "./(site)/site.css";
 
@@ -10,6 +11,7 @@ export default function NotFound() {
         <NotFoundView />
       </main>
       <Footer />
+      <NagichAccessibility />
     </>
   );
 }
